@@ -644,6 +644,14 @@ static void mem_tier(void) {
 }
 static void device_profile(void) {
     char maker[PROP_VALUE_MAX] = "", model[PROP_VALUE_MAX] = ""; __system_property_get("ro.soc.manufacturer", maker); __system_property_get("ro.soc.model", model);
+    if (strstr(m, "s5e8835") || strstr(m, "exynos1380") || strstr(m, "a546")) {
+        setenv("DM_GRAPHICS", "low", 0);
+        setenv("DM_SCALER", "sgsr", 0);
+        setenv("DM_DRAW_DIST", "75", 0);
+        setenv("DM_VK_MAX_ANISO", "2", 0);
+        setenv("DM_FPS_GUARD", "1", 0);
+        setenv("DM_FPS_DYN", "1", 0);
+    }
     panvk_defaults(model);
     mem_tier();
     const char *force = getenv("DM_PROFILE"); const struct prof *p = NULL;
