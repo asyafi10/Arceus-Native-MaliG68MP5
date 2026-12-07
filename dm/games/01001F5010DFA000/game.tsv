@@ -92,3 +92,7 @@ docs_dir	NXNative
 engine_quirks	qc11_no_eds gpu_time_auto_only frame_hold_off async_pso_off framegen_game_rate nvn_async_never driver_selftests
 # the shader translation chain generation (dm/gfx/chains/chain_tree.py): the translator its releases ship, so players' installed shader packs keep loading
 xlate_chain	pre-fmz
+fb_cache  1
+async_shader  1
+prewarm_policy  1
+mali_ladder_max  1
