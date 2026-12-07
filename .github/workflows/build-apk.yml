@@ -1,0 +1,34 @@
+name: Build Arceus Native APK (Mali-G68 MP5)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git curl python3-venv build-essential cmake ninja-build
+
+      - name: Build Arceus Native APK
+        env:
+          GAME: "01001F5010DFA000"
+          TURNIP: "1"
+          WORK: "${{ github.workspace }}/build-out"
+        run: |
+          bash scripts/build_apk_pc.sh
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Arceus-Native-MaliG68MP5-APK
+          path: build-out/*.apk
+          if-no-files-found: error
