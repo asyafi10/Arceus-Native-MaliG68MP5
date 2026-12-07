@@ -1,0 +1,14 @@
+@nsobid-2B9E9362958D2D4E2B61F589D4D9342D
+
+@flag print_values
+@flag offset_shift 0x100
+
+// Matikan Depth of Field (DOF) agar latar belakang tajam & hemat render pass TBDR
+@enabled
+00B9E4C0 1F2003D5
+@disabled
+
+// Kurangi jarak render bayangan dinamis objek jauh
+@enabled
+012A4810 00008052
+@disabled
